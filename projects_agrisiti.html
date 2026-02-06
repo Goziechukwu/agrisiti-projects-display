@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agrisiti — Projects</title>
+    <meta name="description" content="Agrisiti (Maatalous Nasah Int Ltd) projects: urban farming technology, education programs, and farm infrastructure." />
+
+    <style>
+        :root{
+            /* Agrisiti theme (matches costs/canvas) */
+            --bg:#084c45;
+            --card: rgba(11,31,29,0.88);
+            --panel: rgba(255,255,255,0.06);
+            --panel2: rgba(255,255,255,0.10);
+
+            --txt:#e9fffb;
+            --muted:#b6e7de;
+
+            --stroke: rgba(255,255,255,0.14);
+            --stroke2: rgba(255,255,255,0.18);
+
+            --shadow: 0 18px 50px rgba(0,0,0,0.45);
+            --radius: 18px;
+            --radius2: 26px;
+            --max: 1200px;
+
+            --primary: #5eead4;
+            --primary-2: #2dd4bf;
+            --focus: 0 0 0 4px rgba(94,234,212,0.28);
+        }
+
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color:var(--txt);
+
+            background:
+                radial-gradient(1200px 700px at 20% 10%, rgba(46,204,178,0.25), transparent 55%),
+                radial-gradient(900px 600px at 85% 30%, rgba(32,150,120,0.35), transparent 60%),
+                linear-gradient(180deg,#0f766e 0%,#0b5f57 45%,#084c45 100%);
+            background-attachment: fixed;
+
+            overflow-x:hidden;
+        }
+        a{color:inherit}
+        .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+        /* Header */
+        .topbar{
+            position:sticky; top:0; z-index:30;
+            backdrop-filter: blur(14px);
+            background: linear-gradient(
+                180deg,
+                rgba(15, 118, 110, 0.70),
+                rgba(11, 95, 87, 0.50)
+            );
+            border-bottom:1px solid rgba(255,255,255,.10);
+        }
+        .topbar-inner{
+            display:flex; align-items:center; justify-content:space-between;
+            padding:14px 0;
+            gap:14px;
+        }
+
+        .brand{
+            display:flex; gap:10px; align-items:center; text-decoration:none;
+            font-weight:800;
+            letter-spacing:.2px;
+        }
+        .brand-logo{
+            width:38px;
+            height:38px;
+            border-radius:14px;
+            padding:6px;
+            background: rgba(255,255,255,0.14);
+            border:1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+        }
+        nav{display:flex; gap:10px; flex-wrap:wrap}
+        nav a{
+            text-decoration:none;
+            color:rgba(233,255,251,.78);
+            padding:8px 10px;
+            border-radius:12px;
+            border: 1px solid transparent;
+        }
+        nav a:hover{
+            background: rgba(255,255,255,.06);
+            border-color: rgba(255,255,255,.10);
+            color:var(--txt);
+        }
+        nav a[aria-current="page"]{
+            background: rgba(94,234,212,0.10);
+            border-color: rgba(94,234,212,0.22);
+            color:var(--txt);
+        }
+
+        /* Hero */
+        .hero{ padding:42px 0 18px; }
+        .hero-card{
+            border-radius: var(--radius2);
+            background: rgba(11,31,29,0.70);
+            border:1px solid rgba(255,255,255,.14);
+            box-shadow: var(--shadow);
+            overflow:hidden;
+            backdrop-filter: blur(6px);
+        }
+        .hero-inner{
+            display:grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap:18px;
+            padding:22px;
+            align-items:stretch;
+        }
+        .hero h1{
+            margin:0 0 10px;
+            font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+            line-height:1.15;
+        }
+        .hero p{margin:0; color:var(--muted); line-height:1.6}
+
+        .hero-side{
+            border-radius: 20px;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.12);
+            padding:16px;
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+            justify-content:center;
+        }
+
+        .pill-row{display:flex; gap:10px; flex-wrap:wrap}
+        .pill{
+            display:inline-flex; gap:8px; align-items:center;
+            padding:8px 10px;
+            border-radius:999px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.12);
+            color:rgba(233,255,251,.82);
+            font-size:.92rem;
+            text-decoration:none;
+        }
+        .pill:hover{ background: rgba(255,255,255,.10); }
+
+        /* Controls */
+        .controls{
+            margin:18px 0 14px;
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .search{
+            flex: 1 1 260px;
+            display:flex;
+            gap:10px;
+            align-items:center;
+            border: 1px solid rgba(255,255,255,.14);
+            background: rgba(11,31,29,0.55);
+            border-radius: 999px;
+            padding: 10px 14px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+        }
+        .search input{
+            width:100%;
+            border:0;
+            outline:none;
+            background:transparent;
+            color:var(--txt);
+            font-size: 1rem;
+        }
+        .search:focus-within{ box-shadow: var(--focus); border-color: rgba(94,234,212,0.35); }
+
+        .filters{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            align-items:center;
+            justify-content:flex-end;
+            flex: 1 1 260px;
+        }
+        .chip{
+            border-radius:999px;
+            padding:10px 12px;
+            border:1px solid rgba(255,255,255,.14);
+            background: rgba(11,31,29,0.45);
+            color:rgba(233,255,251,.80);
+            cursor:pointer;
+            user-select:none;
+            font-size:.95rem;
+            transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+        }
+        .chip:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); }
+        .chip.active{
+            color:var(--txt);
+            border-color: rgba(94,234,212,0.35);
+            background: rgba(94,234,212,0.12);
+        }
+        .count{color:var(--muted); font-size:.95rem}
+
+        /* Projects grid */
+        .grid{
+            display:grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap:14px;
+            padding-bottom:48px;
+        }
+        .card{
+            grid-column: span 6;
+            border-radius: var(--radius);
+            background: rgba(11,31,29,0.78);
+            border: 1px solid rgba(255,255,255,.14);
+            box-shadow: 0 10px 24px rgba(0,0,0,.28);
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            min-height: 360px;
+            backdrop-filter: blur(6px);
+        }
+        @media (max-width: 980px){ .hero-inner{grid-template-columns:1fr} }
+        @media (max-width: 860px){ .card{grid-column: span 12;} }
+
+        .media{
+            position:relative;
+            aspect-ratio: 16 / 9;
+            background: rgba(255,255,255,.04);
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            overflow:hidden;
+        }
+        .media iframe,
+        .media video{
+            width:100%;
+            height:100%;
+            border:0;
+            display:block;
+        }
+        .media .fallback{
+            position:absolute;
+            inset:0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:18px;
+            text-align:center;
+            color: rgba(233,255,251,.82);
+            background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.30));
+            font-weight:800;
+        }
+
+        .body{
+            padding:14px 14px 16px;
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+            flex:1;
+        }
+        .kicker{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .tag{
+            font-size:.85rem;
+            padding:6px 10px;
+            border-radius:999px;
+            border:1px solid rgba(255,255,255,.14);
+            background: rgba(255,255,255,.06);
+            color:rgba(233,255,251,.82);
+            font-weight:800;
+        }
+        .title{
+            font-size:1.08rem;
+            font-weight:900;
+            margin:0;
+            line-height:1.25;
+        }
+        .desc{
+            margin:0;
+            color:var(--muted);
+            line-height:1.6;
+        }
+
+        .actions{
+            margin-top:auto;
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+        .btn{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:10px 12px;
+            border-radius: 14px;
+            text-decoration:none;
+            border: 1px solid rgba(255,255,255,.14);
+            background: rgba(255,255,255,.06);
+            color: var(--txt);
+            font-weight:900;
+            transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+        }
+        .btn:hover{
+            transform: translateY(-1px);
+            background: rgba(255,255,255,.10);
+        }
+        .btn:focus-visible{ outline:none; box-shadow: var(--focus); }
+
+        footer{
+            border-top:1px solid rgba(255,255,255,.10);
+            padding:20px 0 34px;
+            color:var(--muted);
+            font-size:.95rem;
+        }
+        .foot-grid{
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .foot-links{display:flex; gap:10px; flex-wrap:wrap}
+        .foot-links a{
+            color:rgba(233,255,251,.80);
+            text-decoration:none;
+            padding:8px 10px;
+            border-radius:12px;
+        }
+        .foot-links a:hover{
+            background: rgba(255,255,255,.06);
+            color:var(--txt);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="index.html" aria-label="Agrisiti Home">
+                <img class="brand-logo" src="logo-without.svg" alt="Agrisiti logo" />
+                <span>Agrisiti</span>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-card">
+                <div class="hero-inner">
+                    <div>
+                        <h1>Projects & Programs</h1>
+                        <p>
+                            A curated showcase of Agrisiti’s sustainable urban farming builds, education initiatives,
+                            and partnerships. Each card can embed a video, a document, or a preview of a web page.
+                        </p>
+                    </div>
+                    <div class="hero-side">
+                        <div class="pill-row">
+                            <span class="pill">Solar-powered urban farming</span>
+                            <span class="pill">Hydroponics • Aquaponics • Poultry</span>
+                            <span class="pill">Youth training & school farms</span>
+                        </div>
+                        <div class="pill-row">
+                            <a class="pill" href="https://www.linkedin.com/company/agrisiti/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a>
+                            <a class="pill" href="https://www.facebook.com/p/Agrisiti-100070014078829/" target="_blank" rel="noopener">Facebook</a>
+                            <a class="pill" href="https://www.instagram.com/agrisiti/" target="_blank" rel="noopener">Instagram</a>
+                            <a class="pill" href="https://www.youtube.com/@agrisiti" target="_blank" rel="noopener">YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls" aria-label="Project controls">
+            <div class="search" role="search">
+                <span aria-hidden="true">🔎</span>
+                <input id="searchInput" type="search" placeholder="Search projects (e.g., hydroponics, school, RAS, SAP-Sys)..." />
+            </div>
+            <div class="filters" aria-label="Filters">
+                <span class="chip active" data-filter="all">All</span>
+                <span class="chip" data-filter="Urban Farming Tech">Urban Farming Tech</span>
+                <span class="chip" data-filter="Education & Youth">Education & Youth</span>
+                <span class="chip" data-filter="Infrastructure & Support">Infrastructure & Support</span>
+                <span class="chip" data-filter="Media">Media</span>
+                <span class="count" id="resultCount"></span>
+            </div>
+        </section>
+
+        <section>
+            <div id="projectsGrid" class="grid" aria-label="Projects list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap foot-grid">
+            <div>© <span id="year"></span> Agrisiti (Maatalous Nasah Int Ltd)</div>
+            <div class="foot-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="imprint.html">Imprint</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const PROJECTS = [
+            {
+                title: "Smart Agri-Pyramid System (SAP-Sys) — Urban Farming Hardware",
+                category: "Urban Farming Tech",
+                location: "Nigeria",
+                year: "Ongoing",
+                description: "Compact, solar-powered unit integrating hydroponics, aquaponics, and poultry to boost yields in limited city spaces.",
+                media: {
+                    type: "youtube",
+                    src: "https://www.youtube.com/embed/VIDEO_ID",
+                    link: "https://www.youtube.com/@agrisiti",
+                    title: "Agrisiti SAP-Sys video"
+                }
+            },
+            {
+                title: "Circular Economy Integration — Waste-to-Biogas (Concept/Build)",
+                category: "Urban Farming Tech",
+                location: "Nigeria",
+                year: "Ongoing",
+                description: "Systems designed to convert waste streams into biogas for cooking/electricity, reducing operational costs and improving sustainability.",
+                media: {
+                    type: "iframe",
+                    src: "https://www.startup-energy-transition.com/set100-database/agrisiti-maatalous-nasah-int-ltd/",
+                    link: "https://www.startup-energy-transition.com/set100-database/agrisiti-maatalous-nasah-int-ltd/",
+                    title: "Startup Energy Transition profile"
+                }
+            },
+            {
+                title: "Young City Farmers Initiative (YCFI) — Hands-on School Farm Learning",
+                category: "Education & Youth",
+                location: "Schools / Communities",
+                year: "Ongoing",
+                description: "A youth-focused initiative promoting practical learning in sustainable agriculture and school farm management.",
+                media: {
+                    type: "youtube",
+                    src: "https://www.youtube.com/watch?v=fMeQCM7QDhY",
+                    link: "https://www.youtube.com/watch?v=fMeQCM7QDhY",
+                    title: "YouTube — YCFI"
+                }
+            },
+            {
+                title: "Rice & Aquaculture Value Chain Program (Partner Program)",
+                category: "Education & Youth",
+                location: "Africa",
+                year: "2026",
+                description: "A training-focused value-chain program aimed at building climate-smart agribusiness skills at scale through partnerships.",
+                media: {
+                    type: "iframe",
+                    src: "https://vc4a.com/ventures/agrisiti/",
+                    link: "https://vc4a.com/ventures/agrisiti/",
+                    title: "VC4A profile"
+                }
+            },
+            {
+                title: "Farm Construction — Greenhouses, School Farms, and RAS Systems",
+                category: "Infrastructure & Support",
+                location: "Nigeria",
+                year: "Ongoing",
+                description: "Design and build of school farms, greenhouses, and Recirculating Aquaculture Systems (RAS), plus maintenance support.",
+                media: {
+                    type: "instagram",
+                    src: "https://www.instagram.com/p/DPOJKsOjQtf/embed",
+                    link: "https://www.instagram.com/p/DPOJKsOjQtf/",
+                    title: "Instagram post — farm construction"
+                }
+            },
+            {
+                title: "Farm-as-a-Service — Support + Off-take Arrangements",
+                category: "Infrastructure & Support",
+                location: "Urban farmers",
+                year: "Ongoing",
+                description: "Operational support and product off-take arrangements to help urban farmers generate consistent income from produce.",
+                media: {
+                    type: "none",
+                    src: "",
+                    link: "https://www.linkedin.com/company/agrisiti/posts/?feedView=all",
+                    title: ""
+                }
+            }
+        ];
+
+        const grid = document.getElementById("projectsGrid");
+        const searchInput = document.getElementById("searchInput");
+        const chips = Array.from(document.querySelectorAll(".chip[data-filter]"));
+        const countEl = document.getElementById("resultCount");
+
+        let activeFilter = "all";
+
+        function normalize(s){
+            return (s || "").toLowerCase().trim();
+        }
+
+        function matches(project, q){
+            if (!q) return true;
+            const hay = normalize([project.title, project.category, project.location, project.year, project.description].join(" "));
+            return hay.includes(q);
+        }
+
+        function filterProjects(){
+            const q = normalize(searchInput.value);
+            let list = PROJECTS.slice();
+
+            if (activeFilter !== "all"){
+                list = list.filter(p => p.category === activeFilter);
+            }
+            if (q){
+                list = list.filter(p => matches(p, q));
+            }
+            render(list);
+        }
+
+        function mediaHTML(p){
+            const m = p.media || {type:"none"};
+            const safeTitle = (m.title || p.title || "Project preview").replace(/"/g, "&quot;");
+
+            if (m.type === "mp4"){
+                return `
+                    <div class="media">
+                        <video controls preload="metadata">
+                            <source src="${m.src}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                `;
+            }
+
+            if (m.type === "youtube" || m.type === "instagram" || m.type === "iframe"){
+                return `
+                    <div class="media">
+                        <iframe src="${m.src}" title="${safeTitle}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="fallback">
+                            If the embedded preview doesn't load (some sites block iframes), use the “Open link” button below.
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="media">
+                    <div class="fallback">
+                        No inline media for this project. Use the link below to learn more.
+                    </div>
+                </div>
+            `;
+        }
+
+        function cardHTML(p){
+            const link = (p.media && p.media.link) ? p.media.link : "";
+            const openBtn = link ? `<a class="btn" href="${link}" target="_blank" rel="noopener">Open link ↗</a>` : "";
+            const shareBtn = `<a class="btn" href="#" data-share="${encodeURIComponent(p.title)}">Copy title</a>`;
+
+            return `
+                <article class="card">
+                    ${mediaHTML(p)}
+                    <div class="body">
+                        <div class="kicker">
+                            <span class="tag">${p.category}</span>
+                            <span class="tag">${p.year}${p.location ? " • " + p.location : ""}</span>
+                        </div>
+                        <h3 class="title">${p.title}</h3>
+                        <p class="desc">${p.description}</p>
+                        <div class="actions">
+                            ${openBtn}
+                            ${shareBtn}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function render(list){
+            grid.innerHTML = list.map(cardHTML).join("");
+            countEl.textContent = `${list.length} shown`;
+
+            grid.querySelectorAll('[data-share]').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    try{
+                        const title = decodeURIComponent(btn.getAttribute('data-share') || "");
+                        await navigator.clipboard.writeText(title);
+                        btn.textContent = "Copied ✓";
+                        setTimeout(() => btn.textContent = "Copy title", 1200);
+                    }catch(err){
+                        alert("Copy failed — please copy manually.");
+                    }
+                });
+            });
+        }
+
+        chips.forEach(chip => {
+            chip.addEventListener("click", () => {
+                chips.forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+                activeFilter = chip.getAttribute("data-filter");
+                filterProjects();
+            });
+        });
+
+        searchInput.addEventListener("input", filterProjects);
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+        render(PROJECTS);
+    </script>
+</body>
+</html>

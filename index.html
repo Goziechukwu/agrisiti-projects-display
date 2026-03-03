@@ -251,6 +251,14 @@
             font-weight:800;
         }
 
+        .media img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;   /* ✅ shows full image */
+        display: block;
+        background: rgba(0,0,0,0.18); /* optional: nicer padding background */
+        }
+
         .body{
             padding:14px 14px 16px;
             display:flex;
@@ -335,6 +343,121 @@
             background: rgba(255,255,255,.06);
             color:var(--txt);
         }
+
+        /* --- Article modal --- */
+        .modal-overlay{
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(0,0,0,0.55);
+        backdrop-filter: blur(10px);
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        }
+
+        .modal{
+        width: min(980px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+        border-radius: 22px;
+        background: rgba(11,31,29,0.92);
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: var(--shadow);
+        }
+
+        .modal-head{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .modal-head-left{
+        display:flex;
+        gap:12px;
+        align-items:center;
+        }
+
+        .modal-logo{
+        width:42px;
+        height:42px;
+        border-radius: 16px;
+        padding: 7px;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .modal-kicker{
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 0.95rem;
+        }
+
+        .modal-title{
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 900;
+        }
+
+        .modal-close{
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.06);
+        color: var(--txt);
+        border-radius: 14px;
+        padding: 8px 10px;
+        cursor:pointer;
+        font-weight: 900;
+        }
+        .modal-close:hover{ background: rgba(255,255,255,0.10); }
+
+        .modal-body{
+        padding: 14px 16px 18px;
+        }
+
+        .article-image{
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.04);
+        margin-bottom: 12px;
+        }
+
+        .article-content{
+        color: rgba(233,255,251,0.92);
+        line-height: 1.8;
+        font-size: 1.02rem;
+        }
+
+        .article-content h3{
+        margin: 10px 0 6px;
+        font-size: 1.15rem;
+        }
+
+        .article-content p{
+        margin: 0 0 12px;
+        color: rgba(233,255,251,0.90);
+        }
+
+        .article-content .lead{
+        color: var(--muted);
+        font-weight: 800;
+        }
+
+        .modal-actions{
+        margin-top: 12px;
+        display:flex;
+        gap:10px;
+        flex-wrap: wrap;
+        }
+
+        .modal-overlay[hidden]{
+        display: none !important;
+        }
+
     </style>
 </head>
 
@@ -403,6 +526,33 @@
         </section>
     </main>
 
+    <!-- Article modal (used by Media projects) -->
+    <div id="articleModal" class="modal-overlay" hidden aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
+            <div class="modal-head">
+                <div class="modal-head-left">
+                    <img class="modal-logo" src="logo-without.svg" alt="Agrisiti logo">
+                    <div>
+                        <div class="modal-kicker" id="articleKicker">Media</div>
+                        <h2 class="modal-title" id="articleTitle">Article</h2>
+                    </div>
+                </div>
+
+                <button id="articleCloseBtn" class="modal-close" type="button" aria-label="Close article">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <img id="articleImage" class="article-image" alt="" />
+                <div id="articleContent" class="article-content"></div>
+
+                <div class="modal-actions">
+                    <a id="articleLinkedIn" class="btn" href="#" target="_blank" rel="noopener">Read on LinkedIn ↗</a>
+                    <button id="articleCopyBtn" class="btn" type="button">Copy article text</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <div class="wrap foot-grid">
             <div>© <span id="year"></span> Agrisiti (Maatalous Nasah Int Ltd)</div>
@@ -416,6 +566,91 @@
 
     <script>
         const PROJECTS = [
+
+            {
+                title: "Youth in Agriculture — Reflections from the Field (Part 1)",
+                category: "Media",
+                location: "Nigeria",
+                year: "2026",
+                description: "Part 1 of a 5-part series on what youth really think about agriculture in Nigeria — based on outreach to 8,000+ young people and 6,444 confirmed participants in a hybrid rice & aquaculture program.",
+                media: {
+                    type: "image",
+                    src: "images/A004.png",
+                    link: "https://www.linkedin.com/posts/agrisiti_youth-in-agriculture-series-part-1-at-activity-7432398423452094464-DHKk?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVpwlgBkaruOZUsjtcEewEe99O52_xS2e4",
+                    title: "Youth in Agriculture — Reflections from the Field (Part 1)"
+                },
+                article: {
+                    image: "images/A004.png",
+                    linkedin: "https://www.linkedin.com/posts/agrisiti_youth-in-agriculture-series-part-1-at-activity-7432398423452094464-DHKk?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVpwlgBkaruOZUsjtcEewEe99O52_xS2e4",
+                    kicker: "A 5-part series (Part 1)",
+                    html: `
+                    <h3 class="lead">Part 1: Youth in Agriculture — What Youth Really Think About Agriculture</h3>
+
+                    <p>A lot has changed, to be honest.</p>
+                    <p>Ten years ago, I gained admission to study Agricultural Economics and Extension. Each time I mentioned my course in public, I got the look. You know that look. A mixture of confusion, pity, and thinly veiled disdain.</p>
+                    <p>Then came the predictable questions:</p>
+                    <p>How long is the course?<br>How can you spend five years studying this?<br>What will you even do afterwards?</p>
+                    <p>Only a few would respond differently: “Oh, that’s actually a good course. Agriculture is where the money is.” And truthfully, they were right. But very few genuinely understood that reality.</p>
+
+                    <p>Ever since COVID struck, a lot has changed. The pandemic forced a broader recognition that agriculture is far more than farming. The lockdown triggered a quiet but widespread awakening, especially among young people.</p>
+                    <p>Personally, I saw the rise of many agritech startups during this period. I observed a growing number of young people turning to agriculture as a pathway of hope, though for very different reasons.</p>
+                    <p>Some for urgent 2k, some for real financial stability, while some for a means to simply change the narrative. I do believe our young people are now becoming more open-minded towards the thought of agriculture as either a side hustle or a career pathway. I see it in how their disposition shifts when we shine light on areas of agripreneurship beyond traditional farming.</p>
+
+                    <p>Curiosity deepens when they encounter practices like hydroponics, aquaponics, and the novel aeroponics system. Ancient practices suddenly feel modern. Familiar concepts become intellectually exciting.</p>
+
+                    <p>Our young people are ready to embrace agriculture, but not in the way our grandparents did.</p>
+                    <p>They are longing for something different. Something innovative. Something disruptive. And we are here to guide them toward finding it.</p>
+
+                    <p>That belief shaped why we built Agrisiti. Why we are launching Learn, our e-learning app. Why we partnered with visionary programmes like TagDev 2.0 at UniPort.</p>
+                    <p>Our aim is simple: to hold the hands of young people, guiding them while providing the resources to explore their creativity and innovate.</p>
+
+                    <p>We want them to appreciate the wisdom of aged yet experienced farmers while recognising the need to stand on their shoulders and innovate sustainably. We acknowledge their desire to stand apart while reminding them of the strength within indigenous farming practices.</p>
+
+                    <p><strong>Now, back to the question: What do today’s youth really think about agriculture?</strong></p>
+                    <p>One thing is certain: they are thinking deeply.</p>
+
+                    <p>Reaching out to over 8,000 Nigerian youths and introducing the opportunities within our hybrid agribusiness programme in rice and aquaculture taught us a few things.</p>
+
+                    <p><strong>Some of our young people are angry:</strong> Many people need a quick way out of poverty, and agriculture is not quick money.</p>
+                    <p><strong>Some of our young people are not patient:</strong> Agriculture requires patience and time; this is not what they want to hear.</p>
+                    <p><strong>Some of our young people have burnt their fingers:</strong> Agriculture requires knowledge, not just passion/interest; sometimes knowledge is costly, and sometimes knowledge takes time.</p>
+
+                    <p>Yet despite these concerns, one truth became clear: <strong>There are more young people willing to say yes to agriculture than those saying no.</strong></p>
+
+                    <p>Our outreaches across seven states were met with resistance. Still, 6,444 young Nigerians said yes. They were willing to give agriculture a chance.</p>
+
+                    <p>Interestingly, participation enthusiasm was stronger in the North. We faced greater resistance in the South. States such as Rivers, Bayelsa, and Enugu proved most challenging to drive participation, despite the high potential of agriculture to transform these states given the favorable climatic and weather conditions.</p>
+
+                    <p>But context matters.</p>
+                    <p>These regions are battling complex socio-economic pressures: rising youth unemployment, growing exposure to crime networks, drug use, and a widening gap between aspiration and opportunity.</p>
+
+                    <p>In environments where survival anxieties dominate daily life, agriculture struggles to compete with alternatives promising immediacy, even when those alternatives carry significant risks.</p>
+
+                    <p>What we encountered was not simply disinterest. It was a distraction. Disillusionment. Fatigue shaped by repeated economic disappointments.</p>
+
+                    <p>For many young people, the calculation is brutally pragmatic:</p>
+                    <p>How quickly can this change my situation?<br>How soon will I see income?<br>Can patience afford my current reality?</p>
+
+                    <p>Agriculture, by nature, demands time. Hardship, by nature, demands urgency.</p>
+
+                    <p>And yet, despite these tensions, thousands still leaned forward.</p>
+                    <p><strong>6,444 young Nigerians said yes.</strong></p>
+                    <p>Yes to learning. Yes to experimentation. Yes to a sector often misunderstood. Yes to a future still uncertain.</p>
+
+                    <p>That “yes” tells a story policymakers, educators, and development institutions must pay close attention to.</p>
+
+                    <p>Youth resistance is rarely about laziness. Youth hesitation is rarely about ignorance. More often, it reflects risk perception, delayed reward, social identity, and economic pressure.</p>
+
+                    <p>Understanding this distinction is critical.</p>
+
+                    <p>Because attracting youth into agriculture is only the beginning. Sustaining belief, reducing friction, and aligning opportunity with lived realities will determine whether that initial curiosity matures into long-term engagement.</p>
+
+                    <p>If we misunderstand youth resistance, we design the wrong solutions. If we oversimplify youth motivation, we build fragile programmes.</p>
+
+                    <p><strong>To engage youth meaningfully in agriculture, we must first understand them honestly.</strong></p>
+                    `
+                }
+            },
             {
                 title: "Smart Agri-Pyramid System (SAP-Sys) — Urban Farming Hardware",
                 category: "Urban Farming Tech",
@@ -541,6 +776,14 @@
                 `;
             }
 
+            if (m.type === "image"){
+            return `
+                <div class="media">
+                <img src="${m.src}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                </div>
+            `;
+            }
+
             if (m.type === "youtube" || m.type === "instagram" || m.type === "iframe"){
                 return `
                     <div class="media">
@@ -563,7 +806,10 @@
 
         function cardHTML(p){
             const link = (p.media && p.media.link) ? p.media.link : "";
-            const openBtn = link ? `<a class="btn" href="${link}" target="_blank" rel="noopener">Open link ↗</a>` : "";
+            const openBtn = link
+            ? `<a class="btn" href="${link}" target="_blank" rel="noopener">${p.category === "Media" ? "Read on LinkedIn ↗" : "Open link ↗"}</a>`
+            : "";
+            const readBtn = p.article ? `<a class="btn" href="#" data-read="${encodeURIComponent(p.title)}">Read full article</a>` : "";
             const shareBtn = `<a class="btn" href="#" data-share="${encodeURIComponent(p.title)}">Copy title</a>`;
 
             return `
@@ -578,6 +824,7 @@
                         <p class="desc">${p.description}</p>
                         <div class="actions">
                             ${openBtn}
+                            ${readBtn}
                             ${shareBtn}
                         </div>
                     </div>
@@ -616,6 +863,83 @@
         searchInput.addEventListener("input", filterProjects);
 
         document.getElementById("year").textContent = new Date().getFullYear();
+
+        // ---- Article modal behavior ----
+        const articleModal = document.getElementById("articleModal");
+        const articleCloseBtn = document.getElementById("articleCloseBtn");
+        const articleTitle = document.getElementById("articleTitle");
+        const articleKicker = document.getElementById("articleKicker");
+        const articleImage = document.getElementById("articleImage");
+        const articleContent = document.getElementById("articleContent");
+        const articleLinkedIn = document.getElementById("articleLinkedIn");
+        const articleCopyBtn = document.getElementById("articleCopyBtn");
+
+        function openArticle(project){
+        if (!project || !project.article) return;
+
+        articleTitle.textContent = project.title || "Article";
+        articleKicker.textContent = project.article.kicker || "Media";
+        articleContent.innerHTML = project.article.html || "";
+
+        const imgSrc = project.article.image || (project.media ? project.media.src : "");
+        if (imgSrc){
+            articleImage.src = imgSrc;
+            articleImage.alt = project.title || "Article image";
+            articleImage.style.display = "block";
+        } else {
+            articleImage.style.display = "none";
+        }
+
+        if (project.article.linkedin){
+            articleLinkedIn.href = project.article.linkedin;
+            articleLinkedIn.style.display = "inline-flex";
+        } else {
+            articleLinkedIn.style.display = "none";
+        }
+
+        articleModal.hidden = false;
+        articleModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        }
+
+        function closeArticle(){
+        articleModal.hidden = true;
+        articleModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        }
+
+        // open by clicking "Read full article"
+        document.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-read]");
+        if (!a) return;
+        e.preventDefault();
+
+        const title = decodeURIComponent(a.getAttribute("data-read") || "");
+        const project = PROJECTS.find(p => p.title === title);
+        openArticle(project);
+        });
+
+        // close actions
+        articleCloseBtn.addEventListener("click", closeArticle);
+        articleModal.addEventListener("click", (e) => {
+        if (e.target === articleModal) closeArticle();
+        });
+        document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !articleModal.hidden) closeArticle();
+        });
+
+        // copy article text
+        articleCopyBtn.addEventListener("click", async () => {
+        try{
+            const text = articleContent.innerText || "";
+            await navigator.clipboard.writeText(text.trim());
+            articleCopyBtn.textContent = "Copied ✓";
+            setTimeout(() => articleCopyBtn.textContent = "Copy article text", 1200);
+        }catch(err){
+            alert("Copy failed — please copy manually.");
+        }
+        });
+        
         render(PROJECTS);
     </script>
 </body>
